@@ -11,7 +11,7 @@ import SwiftUI
 struct Challange75DaysApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            OTPScreen()
         }
     }
 }
