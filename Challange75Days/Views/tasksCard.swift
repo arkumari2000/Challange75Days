@@ -63,7 +63,7 @@ struct tasksCard: View {
             
             ForEach($taskList) { $task in
                 CheckboxWithIconView(taskItem: $task)
-                                }
+            }
             .padding(.vertical)
             
             

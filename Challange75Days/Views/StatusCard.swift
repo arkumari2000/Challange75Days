@@ -25,7 +25,7 @@ struct StatusCard: View {
                 
                 Text(status)
                     .foregroundStyle(.white.opacity(0.8))
-                    
+                
             }
         }
     }

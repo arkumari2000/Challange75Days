@@ -9,7 +9,7 @@ import SwiftUI
 
 struct CheckboxWithIconView: View {
     @Binding var taskItem: tasks
-
+    
     var body: some View {
         HStack(spacing: 15){
             Image(systemName: taskItem.isSelected ? "checkmark.square.fill" : "square")

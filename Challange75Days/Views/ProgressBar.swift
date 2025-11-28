@@ -23,7 +23,7 @@ struct ProgressBar: View {
                         .foregroundStyle(progressColor ?? .black)
                 }
             }
-           
+            
             ZStack(alignment: .leading) {
                 Capsule()
                     .fill(bgColor ?? Color.appTeal)
