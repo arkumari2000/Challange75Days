@@ -31,7 +31,7 @@ struct OTPScreen: View {
                             .foregroundColor(.white)
                     }
                     .padding(.top, 18)
-
+                    
                     Text("75 Day Challenge")
                         .font(.title2)
                         .fontWeight(.semibold)
@@ -44,7 +44,7 @@ struct OTPScreen: View {
                         .padding(.horizontal, 28)
                     
                     OTPCodeInput(code: $code,autoFocus: false)
-                                            
+                    
                     Link("Resend OTP", destination: URL(string :"www.resendotp.in")!)
                         .font(.title3)
                         .fontWeight(.semibold)
@@ -79,7 +79,7 @@ struct OTPScreen: View {
         print("Move to next screen")
     }
     
-
+    
 }
 
 #Preview {
