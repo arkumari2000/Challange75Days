@@ -8,6 +8,7 @@
 import SwiftUI
 
 struct ProgressBar: View {
+    var totalWidth: CGFloat
     var progress: Int
     var progressColor: Color?
     var bgColor: Color?
@@ -23,14 +24,15 @@ struct ProgressBar: View {
                         .foregroundStyle(progressColor ?? .black)
                 }
             }
-            
+           
             ZStack(alignment: .leading) {
                 Capsule()
-                    .fill(bgColor ?? Color.appTeal)
-                    .frame(height: 6)
+                    .fill(bgColor ?? Color.blue)
+                    .frame(width: totalWidth, height: 6)
                 Capsule()
                     .fill(progressColor ?? .white)
-                    .frame(width: UIScreen.main.bounds.width * CGFloat(Double(progress) * 0.01), height: 6)
+                    .frame(width: totalWidth * CGFloat(Double(progress) * 0.01), height: 6)
+                    .animation(.easeInOut(duration: 0.25), value: progress)
             }
             .padding(.bottom, 5)
         }
@@ -39,5 +41,5 @@ struct ProgressBar: View {
 }
 
 #Preview {
-    ProgressBar(progress: 76, showPercentage: true)
+    ProgressBar(totalWidth:300,progress: 90, progressColor: .appTeal, bgColor: .black,showPercentage: true)
 }

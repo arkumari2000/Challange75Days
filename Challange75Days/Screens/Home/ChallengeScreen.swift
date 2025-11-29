@@ -8,8 +8,38 @@
 import SwiftUI
 
 struct ChallengeScreen: View {
+    @State var taskList = [
+        Task(taskName: "Atleast 30 mins of Workout",
+             taskIcon: "dumbbell",
+             isSelected: false,
+             iconColor: .appTeal),
+        Task(taskName: "Meditation",
+             taskIcon: "brain",
+             isSelected: false,
+             iconColor: .appTeal),
+        Task(taskName: "No Sugar",
+             taskIcon: "birthday.cake",
+             isSelected: false,
+             iconColor: .orange),
+        Task(taskName: "Read Something (10 Pages)",
+             taskIcon: "book",
+             isSelected: false,
+             iconColor: .systemYellow),
+        Task(taskName: "No Junk",
+             taskIcon: "fork.knife",
+             isSelected: false,
+             iconColor: .red)
+        
+    ]
+    
+    
+    private var completed: Int {
+        taskList.filter { $0.isSelected }.count
+    }
+    
     var body: some View {
         ScrollView{
+            
             ZStack(alignment: .top){
                 RoundedRectangle(cornerRadius: 24)
                     .fill(Color(.appTeal))
@@ -47,9 +77,8 @@ struct ChallengeScreen: View {
                         
                         
                     }
-                    ProgressBar(progress: 23,
-                                bgColor: .white.opacity(0.5),
-                                showPercentage: false
+                    
+                    ProgressBar(totalWidth: UIScreen.main.bounds.width-32, progress: 23, progressColor: .white, bgColor: .white.opacity(0.2), showPercentage: false
                     )
                     .padding(.top)
                     
@@ -58,9 +87,13 @@ struct ChallengeScreen: View {
                         StatusCard(number: 52, status: "Remaining")
                         StatusCard(number: 0, status: "Missed")
                     }
+                    .frame(height: 100)
+                    
+                    TasksCard(tasks: $taskList, completed: completed)
+                    
+                    JourneyCard()
                     
                     Spacer()
-                    
                     
                 }
                 .padding()

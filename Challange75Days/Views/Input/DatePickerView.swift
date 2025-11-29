@@ -15,7 +15,6 @@ struct DatePickerView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             
-            // Title
             if let label = label{
                 Text(label)
                     .font(.headline)
@@ -51,7 +50,6 @@ struct DatePickerView: View {
                 )
                 .cornerRadius(12)
                 .allowsHitTesting(false)
-                
             }
             .frame(height: 56)
         }

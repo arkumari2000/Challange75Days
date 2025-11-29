@@ -7,31 +7,9 @@
 
 import SwiftUI
 
-struct tasksCard: View {
-    @State var taskList = [
-        tasks(taskName: "Atleast 30 mins of Workout",
-              taskIcon: "dumbbell",
-              isSelected: false,
-              iconColor: .appTeal),
-        tasks(taskName: "Meditation",
-              taskIcon: "brain",
-              isSelected: false,
-              iconColor: .appTeal),
-        tasks(taskName: "No Sugar",
-              taskIcon: "birthday.cake",
-              isSelected: false,
-              iconColor: .orange),
-        tasks(taskName: "Read Something (10 Pages)",
-              taskIcon: "book",
-              isSelected: false,
-              iconColor: .systemYellow),
-        tasks(taskName: "No Junk",
-              taskIcon: "fork.knife",
-              isSelected: false,
-              iconColor: .red)
-        
-    ]
-    var completed: Int = 0
+struct TasksCard: View {
+    @Binding var tasks: [Task]
+    var completed: Int
     var body: some View {
         VStack(alignment: .leading){
             HStack{
@@ -43,6 +21,7 @@ struct tasksCard: View {
                         .font(.system(size: 16))
                         .foregroundStyle(.gray)
                 }
+                .padding(.vertical)
                 Spacer()
                 
                 Image(systemName: "calendar")
@@ -55,25 +34,35 @@ struct tasksCard: View {
                             .fill(.appTeal.opacity(0.2))
                     )
             }
-            
-            HStack(spacing: 10){
-                ProgressBar(progress: 0, showPercentage: false)
-                Text("\(completed)/5")
+            GeometryReader { geometry in
+                
+                HStack(spacing: 10){
+                    ProgressBar(totalWidth: geometry.size.width-50, progress: completed*20, progressColor: .appYellow, bgColor: Color(.lightGray).opacity(0.5), showPercentage: false)
+                    Text("\(completed)/5")
+                }
+                .padding(.vertical)
             }
-            
-            ForEach($taskList) { $task in
+            ForEach($tasks) { $task in
                 CheckboxWithIconView(taskItem: $task)
             }
-            .padding(.vertical)
+            .padding(.top,10)
             
             
             Spacer()
         }
         .padding()
+        .background(
+            RoundedRectangle(cornerRadius: 20)
+                .fill(.white)
+                .shadow(radius: 5,
+                        x:0,
+                        y:6)
+        )
         
     }
 }
 
 #Preview {
-    tasksCard()
+    @State var taskList: [Task] = [Task(taskName: "At least 30 mins Workout", taskIcon: "dumbbell", isSelected: false, iconColor: .orange)]
+    TasksCard(tasks: $taskList,completed: 2)
 }

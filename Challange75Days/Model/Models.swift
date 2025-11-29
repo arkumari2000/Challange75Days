@@ -8,7 +8,7 @@
 import Foundation
 import SwiftUI
 
-struct tasks: Identifiable{
+struct Task: Identifiable{
     var id = UUID()
     var taskName: String
     var taskIcon: String
