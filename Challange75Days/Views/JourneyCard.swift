@@ -32,7 +32,7 @@ struct JourneyCard: View {
                                     .background(
                                         RoundedRectangle(cornerRadius: 8)
                                         .frame(width: 28, height: 28)
-                                        .foregroundStyle(Color(.appYellow))
+                                        .foregroundStyle(Color(($0)<25 ? .appTeal : ($0)==25 ? .appYellow : Color(.gray).opacity(0.3)))
                                     )
                                     .padding(.vertical,5)
                                 
@@ -48,18 +48,21 @@ struct JourneyCard: View {
                 .foregroundStyle(Color(.appTeal))
                 
                 Text("Completed")
+                    .font(.subheadline)
                 
                 RoundedRectangle(cornerRadius: 8)
                 .frame(width: 25, height: 25)
                 .foregroundStyle(Color(.appYellow))
                 
                 Text("Today")
+                    .font(.subheadline)
                 
                 RoundedRectangle(cornerRadius: 8)
                 .frame(width: 25, height: 25)
                 .foregroundStyle(Color(.gray).opacity(0.2))
                 
                 Text("Upcoming")
+                    .font(.subheadline)
                 
             }
             Spacer()
