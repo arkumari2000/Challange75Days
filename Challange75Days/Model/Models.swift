@@ -15,3 +15,13 @@ struct Task: Identifiable{
     var isSelected: Bool
     var iconColor: UIColor?
 }
+
+struct Blog: Identifiable{
+     var id = UUID()
+    var blogImage: String
+    var blogTitle: String
+    var blogDescription: String
+    var blogCategory: String
+    var blogReadTime: String
+    var blogContent: String
+}

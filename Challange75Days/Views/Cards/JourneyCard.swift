@@ -65,7 +65,6 @@ struct JourneyCard: View {
                     .font(.subheadline)
                 
             }
-            Spacer()
         }
         .padding()
         .background(

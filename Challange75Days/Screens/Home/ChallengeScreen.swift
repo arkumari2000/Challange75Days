@@ -39,14 +39,11 @@ struct ChallengeScreen: View {
     
     var body: some View {
         ScrollView{
-            
-            ZStack(alignment: .top){
-                RoundedRectangle(cornerRadius: 24)
-                    .fill(Color(.appTeal))
-                    .ignoresSafeArea(.all)
-                    .frame(height: 400)
-                    .padding(.top,-80)
-                
+            ZStack{
+                RoundedRectangle(cornerRadius: 25)
+                    .fill(.appTeal)
+                    .frame(height: 410)
+                    .padding(.top,-500)
                 VStack(alignment: .leading, spacing: 24){
                     HStack{
                         VStack(alignment: .leading, spacing: 10){
@@ -74,8 +71,6 @@ struct ChallengeScreen: View {
                                             y:6)
                             )
                             .padding()
-                        
-                        
                     }
                     
                     ProgressBar(totalWidth: UIScreen.main.bounds.width-32, progress: 23, progressColor: .white, bgColor: .white.opacity(0.2), showPercentage: false
@@ -87,22 +82,15 @@ struct ChallengeScreen: View {
                         StatusCard(number: 52, status: "Remaining")
                         StatusCard(number: 0, status: "Missed")
                     }
-                    .frame(height: 100)
                     
                     TasksCard(tasks: $taskList, completed: completed)
                     
                     JourneyCard()
                     
-                    Spacer()
-                    
                 }
                 .padding()
-                
             }
-            Spacer()
         }
-        
-        
         
     }
 }
