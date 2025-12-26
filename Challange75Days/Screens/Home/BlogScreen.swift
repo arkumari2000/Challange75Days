@@ -67,7 +67,8 @@ struct BlogScreen: View {
         )
     ]
 
-
+    @State private var selectedBlog: Blog?
+    @State private var showBlogSheet = false
     
     let columns = [GridItem(.adaptive(minimum: 110), spacing: 8)]
     var body: some View {
@@ -110,10 +111,21 @@ struct BlogScreen: View {
                     ForEach(blogs){ blog in
                         BlogCard(blog: blog)
                             .padding(.vertical)
+                            .onTapGesture {
+                                selectedBlog = blog
+                                showBlogSheet = true
+                            }
                     }
                     
                 }
                 .padding()
+            }
+        }
+        .sheet(isPresented: $showBlogSheet) {
+            if let blog = selectedBlog {
+                BlogDetailSheet(blog: blog)
+                    .presentationDetents([.medium, .large])
+                    .presentationDragIndicator(.visible)
             }
         }
     }
